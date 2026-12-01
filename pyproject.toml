@@ -59,6 +59,7 @@ dev = [
   "pytest>=9.2.0",
   "pytest-cov>=7.1.0",
   "pytest-django>=4.14.0",
+  "pytest-env>=1.8.8",
   "pytest-mock>=3.17.0",
   "pytest-qt>=4.5.0",
   "pytest-randomly>=5.1.0",
@@ -110,6 +111,10 @@ strict = true
 testpaths = [
   "tests",
 ]
+
+[tool.pytest_env.QT_QPA_PLATFORM]
+value = "offscreen"
+skip_if_set = true
 
 [tool.ruff]
 exclude = [
