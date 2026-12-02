@@ -2177,7 +2177,7 @@ wheels = [
 
 [[package]]
 name = "video-vault"
-version = "2.18.132"
+version = "2.18.133"
 source = { editable = "." }
 dependencies = [
     { name = "cryptography" },

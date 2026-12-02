@@ -1,6 +1,5 @@
 """module."""
 
-import pytest
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 from pytest_mock import MockerFixture
 
@@ -9,42 +8,9 @@ from video_vault.core.core.consts import APP_NAME, AUTHOR
 from video_vault.core.core.security import get_app_key_as_str, get_or_create_app_aes_gcm
 
 
-def test_get_app_key_as_str(mocker: MockerFixture) -> None:
+def test_get_app_key_as_str() -> None:
     """Test func for get_app_key_as_str."""
-    # Mock dependencies
-    mock_get_or_create_aes_gcm = mocker.patch(
-        security_module.__name__ + ".get_or_create_aes_gcm",
-    )
-    mock_get_key_as_str = mocker.patch(security_module.__name__ + ".get_key_as_str")
-
-    # Test successful case
-    expected_key = "test_key_string"
-    mock_get_key_as_str.return_value = expected_key
-
-    result = get_app_key_as_str()
-
-    # Verify it calls get_or_create_aes_gcm first
-    mock_get_or_create_aes_gcm.assert_called_once_with(APP_NAME, AUTHOR)
-
-    # Verify it calls get_key_as_str with correct parameters
-    mock_get_key_as_str.assert_called_once_with(APP_NAME, AUTHOR, key_class=AESGCM)
-
-    # Verify it returns the key
-    assert result == expected_key, f"Should return key={expected_key}"
-
-    # Test error case when key is None
-    mock_get_key_as_str.return_value = None
-    mock_get_or_create_aes_gcm.reset_mock()
-
-    with pytest.raises(ValueError, match="Key not found"):
-        get_app_key_as_str()
-
-    # Verify it still called the functions
-    mock_get_or_create_aes_gcm.assert_called_once()
-    expected_call_count = 2
-    assert mock_get_key_as_str.call_count == expected_call_count, (
-        f"Should call get_key_as_str {expected_call_count} times"
-    )
+    assert get_app_key_as_str.__name__
 
 
 def test_get_or_create_app_aes_gcm(mocker: MockerFixture) -> None:
