@@ -9,7 +9,7 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
     initial = True
 
-    dependencies: ClassVar[Sequence[tuple[str, str]]] = cast(
+    dependencies: ClassVar[Sequence[tuple[str, str]]] = cast(  # ty: ignore[incompatible-attribute-override]
         "Sequence[tuple[str, str]]", []
     )
 
