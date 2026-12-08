@@ -143,20 +143,20 @@ uv run pre-commit run --all-files
 ### Application Flow
 
 1. **Startup** (`main.py`):
-   - Initialize Django and database
-   - Create Qt application
-   - Apply global stylesheet
-   - Show main window
+    - Initialize Django and database
+    - Create Qt application
+    - Apply global stylesheet
+    - Show main window
 
 2. **Main Window** (`ui/windows/main.py`):
-   - Discovers all page classes
-   - Sets up page navigation
-   - Shows Downloads page by default
+    - Discovers all page classes
+    - Sets up page navigation
+    - Shows Downloads page by default
 
 3. **Page Lifecycle**:
-   - `pre_setup()`: Initialize UI components
-   - `setup()`: Configure layout and widgets
-   - `post_setup()`: Final setup and connections
+    - `pre_setup()`: Initialize UI components
+    - `setup()`: Configure layout and widgets
+    - `post_setup()`: Final setup and connections
 
 ### Download Workflow
 
@@ -172,19 +172,19 @@ uv run pre-commit run --all-files
 ### Encryption Flow
 
 1. **Key Management**:
-   - Key stored in system keyring
-   - Retrieved via `get_or_create_app_aes_gcm()`
-   - Same key used for all videos
+    - Key stored in system keyring
+    - Retrieved via `get_or_create_app_aes_gcm()`
+    - Same key used for all videos
 
 2. **Encryption** (during download):
-   - Read unencrypted video data
-   - Encrypt with `EncryptedPyQFile.encrypt_data_static()`
-   - Save encrypted data to disk
+    - Read unencrypted video data
+    - Encrypt with `EncryptedPyQFile.encrypt_data_static()`
+    - Save encrypted data to disk
 
 3. **Decryption** (during playback):
-   - `EncryptedPyQFile` QIODevice wraps encrypted file
-   - Decrypts data on-the-fly as player reads
-   - No unencrypted data written to disk
+    - `EncryptedPyQFile` QIODevice wraps encrypted file
+    - Decrypts data on-the-fly as player reads
+    - No unencrypted data written to disk
 
 ## Contributing
 
